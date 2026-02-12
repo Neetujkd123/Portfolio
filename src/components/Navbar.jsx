@@ -1,23 +1,24 @@
-import { motion } from 'framer-motion'
-import { useUI, usePortfolio } from '../redux/hooks'
+import { motion } from "framer-motion";
+import { useUI, usePortfolio } from "../redux/hooks";
 
 const Navbar = () => {
-  const { isMenuOpen, toggleMenu, closeMenu, activeSection, setActiveSection } = useUI()
-  const portfolio = usePortfolio()
-  const { personalInfo } = portfolio
+  const { isMenuOpen, toggleMenu, closeMenu, activeSection, setActiveSection } =
+    useUI();
+  const portfolio = usePortfolio();
+  const { personalInfo } = portfolio;
 
-  const navItems = ['Home', 'About', 'Projects', 'Skills', 'Experience', 'Contact']
+  const navItems = ["Home", "About", "Skills", "Experience", "Contact"];
 
   const handleNavClick = (item) => {
-    const sectionId = item.toLowerCase()
-    setActiveSection(sectionId)
-    closeMenu()
+    const sectionId = item.toLowerCase();
+    setActiveSection(sectionId);
+    closeMenu();
     // Scroll to the section
-    const element = document.getElementById(sectionId)
+    const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }
+  };
 
   const containerVariants = {
     hidden: { opacity: 0, y: -50 },
@@ -26,10 +27,10 @@ const Navbar = () => {
       y: 0,
       transition: {
         duration: 0.6,
-        ease: 'easeOut',
+        ease: "easeOut",
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, x: -20 },
@@ -41,7 +42,7 @@ const Navbar = () => {
         duration: 0.5,
       },
     }),
-  }
+  };
 
   return (
     <motion.nav
@@ -71,13 +72,13 @@ const Navbar = () => {
                 key={item}
                 custom={i}
                 variants={itemVariants}
-                whileHover={{ scale: 1.1, color: '#60a5fa' }}
+                whileHover={{ scale: 1.1, color: "#60a5fa" }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => handleNavClick(item)}
                 className={`transition-colors duration-300 ${
                   activeSection === item.toLowerCase()
-                    ? 'text-accent border-b-2 border-accent'
-                    : 'text-white'
+                    ? "text-accent border-b-2 border-accent"
+                    : "text-white"
                 }`}
               >
                 {item}
@@ -91,7 +92,7 @@ const Navbar = () => {
             className="md:hidden text-accent text-2xl"
             onClick={toggleMenu}
           >
-            {isMenuOpen ? '✕' : '☰'}
+            {isMenuOpen ? "✕" : "☰"}
           </motion.button>
         </div>
 
@@ -100,7 +101,7 @@ const Navbar = () => {
           initial={{ opacity: 0, height: 0 }}
           animate={{
             opacity: isMenuOpen ? 1 : 0,
-            height: isMenuOpen ? 'auto' : 0,
+            height: isMenuOpen ? "auto" : 0,
           }}
           transition={{ duration: 0.3 }}
           className="md:hidden overflow-hidden"
@@ -114,8 +115,8 @@ const Navbar = () => {
                 onClick={() => handleNavClick(item)}
                 className={`text-left transition-colors duration-300 ${
                   activeSection === item.toLowerCase()
-                    ? 'text-accent'
-                    : 'text-white'
+                    ? "text-accent"
+                    : "text-white"
                 }`}
               >
                 {item}
@@ -125,7 +126,7 @@ const Navbar = () => {
         </motion.div>
       </div>
     </motion.nav>
-  )
-}
+  );
+};
 
-export default Navbar
+export default Navbar;
