@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-primary text-white overflow-x-hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-primary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-accent rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accentLight;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply px-6 py-3 bg-accent text-white rounded-lg font-semibold transition-all duration-300 hover:bg-accentLight hover:shadow-lg hover:shadow-accent/50;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 border-2 border-accent text-accent rounded-lg font-semibold transition-all duration-300 hover:bg-accent hover:text-white;
+}
+
+/* Text gradient */
+.bg-gradient-text {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effect */
+.glow-effect {
+  @apply shadow-lg shadow-accent/50;
+}
+
+/* Card animation */
+.card-hover {
+  @apply transition-all duration-300 hover:transform hover:scale-105 hover:shadow-2xl;
+}
